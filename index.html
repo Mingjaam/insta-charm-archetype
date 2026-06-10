@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff7ea">
+    <title>내 인스타 매력 유형 테스트 | Charm Type</title>
+    <meta name="description" content="계정 분위기와 반응 패턴을 조합해 당신의 인스타 매력 유형을 뽑습니다.">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar" aria-label="서비스 헤더">
+        <a class="brand-mark" href="#start" aria-label="Charm Type 홈">
+          <span class="brand-dot"></span>
+          <span>Charm Type</span>
+        </a>
+        <nav class="top-actions" aria-label="빠른 이동">
+          <a href="#report">리포트</a>
+          <a href="#pricing">가격</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" id="start">
+          <div class="hero-copy">
+            <span class="eyebrow">매력 유형 판정</span>
+            <h1>내 인스타 매력 유형 테스트</h1>
+            <p>MBTI보다 더 인스타다운 나의 매력 캐릭터.</p>
+            <form class="analysis-form" id="analysisForm">
+              <label for="handleInput">Instagram ID</label>
+              <div class="input-row">
+                <span>@</span>
+                <input id="handleInput" name="handle" type="text" inputmode="text" autocomplete="off" placeholder="your.id" minlength="2" required>
+                <button type="submit">분석 시작</button>
+              </div>
+            </form>
+            <div class="quick-stats" aria-label="분석 범위">
+              <span>댓글</span>
+              <span>DM</span>
+              <span>멘션</span>
+              <span>인사이트</span>
+            </div>
+          </div>
+
+          <div class="visual-stage" aria-label="분석 시각화">
+            <div class="device-frame">
+              <canvas id="analysisCanvas" width="520" height="520"></canvas>
+              <div class="metric-tile">
+                <span>매력 밀도</span>
+                <strong>A+</strong>
+              </div>
+              <div class="feed-strip">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="analysis-panel" id="analysisPanel" aria-live="polite">
+          <div class="analysis-head">
+            <span class="eyebrow">LIVE ANALYSIS</span>
+            <h2 id="analysisTitle">계정 신호를 읽는 중</h2>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><span id="progressBar"></span></div>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="scan-grid" id="scanGrid">
+            <div>프로필 공개 신호 확인</div>
+            <div>최근 게시물 반응 정렬</div>
+            <div>댓글 어조 분류</div>
+            <div>DM/멘션 교차 신호 계산</div>
+            <div>관계 패턴 모델링</div>
+            <div>리포트 카드 생성</div>
+          </div>
+        </section>
+
+        <section class="report-section" id="report">
+          <div class="report-summary">
+            <span class="eyebrow">RESULT</span>
+            <h2 id="reportTitle">당신은 웃기지만 가볍지만은 않은 사람으로 보입니다</h2>
+            <p id="reportBody">재미있는 톤과 감정적인 깊이가 같이 잡힙니다. 사람들이 쉽게 다가오지만, 가끔 진지한 장면에서 더 오래 기억합니다.</p>
+            <div class="tag-row">
+              <span>햇살형</span>
+              <span>센스형</span>
+              <span>은근한 깊이</span>
+              <span>재방문형</span>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            
+            <article class="result-card">
+              <span>대표 유형</span>
+              <h3>웃으며 위로하는 사람</h3>
+              <p>가볍게 시작하지만 끝에는 마음이 남는 타입입니다.</p>
+            </article>
+
+            <article class="result-card">
+              <span>강점</span>
+              <h3>사람을 편하게 함</h3>
+              <p>댓글 분위기가 날카롭지 않고 부드럽게 이어집니다.</p>
+            </article>
+
+            <article class="result-card">
+              <span>약점</span>
+              <h3>진짜 속마음은 늦게 보임</h3>
+              <p>깊은 매력이 늦게 드러나 첫인상에서 덜 잡힐 수 있습니다.</p>
+            </article>
+          </div>
+
+          <div class="signal-board">
+            <h3>분석에 반영된 신호</h3>
+            <ul>
+              <li>반응이 큰 콘텐츠 톤 추출</li>
+              <li>댓글의 칭찬 단어 묶음 분석</li>
+              <li>캡션의 유머/감정 비율 계산</li>
+              <li>저장/공유형 매력 분리</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="pricing-panel" id="pricing">
+          <div>
+            <span class="eyebrow">UNLOCK</span>
+            <h2>전체 리포트 열기</h2>
+            <p>무료 결과는 핵심만 보여주고, 유료 리포트에서 후보, 근거, 변화, 공유 카드까지 확장합니다.</p>
+          </div>
+          <div class="price-card">
+            <span>오늘의 리포트</span>
+            <strong>단건 3,900원</strong>
+            <button id="copyButton" type="button">결과 문구 복사</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>window.SERVICE_CONFIG = {"title":"내 인스타 매력 유형 테스트","brand":"Charm Type","label":"매력 유형 판정","subtitle":"계정 분위기와 반응 패턴을 조합해 당신의 인스타 매력 유형을 뽑습니다.","hook":"MBTI보다 더 인스타다운 나의 매력 캐릭터.","motif":"charm","primaryMetric":"매력 밀도","primaryValue":"A+","scoreUnit":"","resultTitle":"당신은 웃기지만 가볍지만은 않은 사람으로 보입니다","resultBody":"재미있는 톤과 감정적인 깊이가 같이 잡힙니다. 사람들이 쉽게 다가오지만, 가끔 진지한 장면에서 더 오래 기억합니다.","tags":["햇살형","센스형","은근한 깊이","재방문형"],"signals":["반응이 큰 콘텐츠 톤 추출","댓글의 칭찬 단어 묶음 분석","캡션의 유머/감정 비율 계산","저장/공유형 매력 분리"],"cards":[["대표 유형","웃으며 위로하는 사람","가볍게 시작하지만 끝에는 마음이 남는 타입입니다."],["강점","사람을 편하게 함","댓글 분위기가 날카롭지 않고 부드럽게 이어집니다."],["약점","진짜 속마음은 늦게 보임","깊은 매력이 늦게 드러나 첫인상에서 덜 잡힐 수 있습니다."]]};</script>
+    <script src="./script.js"></script>
+  </body>
+</html>
